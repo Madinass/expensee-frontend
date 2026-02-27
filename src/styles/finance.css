@@ -1,0 +1,873 @@
+/* finance.css - Чистый и просторный стиль */
+.finance-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+/* Заголовок */
+.finance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 72px;
+  padding-bottom: 40px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.finance-header h1 {
+  color: #1e293b;
+  font-size: 3rem;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.finance-header .btn-primary {
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  color: white;
+  border: none;
+  padding: 20px 40px;
+  border-radius: 16px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.finance-header .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+}
+
+/* Фильтры */
+.filter-container {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 48px;
+  margin-bottom: 56px;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+}
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.filter-header h3 {
+  color: #1e293b;
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.filter-group label {
+  color: #475569;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.filter-select,
+.filter-input {
+  width: 100%;
+  padding: 18px 24px;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  font-size: 1.125rem;
+  transition: all 0.3s ease;
+  background: #ffffff;
+  color: #1e293b;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.filter-select:focus,
+.filter-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.filter-info {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 40px;
+  border: 2px solid #e2e8f0;
+  border-left: 4px solid #3b82f6;
+}
+
+.filter-info p {
+  color: #64748b;
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  padding-top: 40px;
+  border-top: 2px solid #e2e8f0;
+}
+
+.filter-actions button {
+  padding: 18px 36px;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 140px;
+}
+
+.text-warning {
+  color: #ef4444;
+  font-size: 0.875rem;
+  margin-top: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Обзор финансов */
+.overview-container {
+  margin-bottom: 56px;
+}
+
+.overview-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 56px;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+}
+
+.overview-card h3 {
+  color: #1e293b;
+  margin-bottom: 48px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.overview-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 36px;
+  margin-bottom: 48px;
+}
+
+.overview-stat {
+  background: #f8fafc;
+  padding: 40px;
+  border-radius: 20px;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.overview-stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+}
+
+.stat-label {
+  display: block;
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.stat-value.income {
+  color: #10b981;
+}
+
+.stat-value.expense {
+  color: #ef4444;
+}
+
+.stat-value.positive {
+  color: #10b981;
+}
+
+.stat-value.negative {
+  color: #ef4444;
+}
+
+.overview-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 36px;
+  padding-top: 48px;
+  border-top: 2px solid #e2e8f0;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  background: #f8fafc;
+  border-radius: 16px;
+  border: 2px solid #e2e8f0;
+}
+
+.detail-label {
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-width: 140px;
+  line-height: 1.4;
+}
+
+.detail-value {
+  font-weight: 700;
+  color: #1e293b;
+  font-family: 'SF Mono', Monaco, monospace;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* Список транзакций */
+.transaction-list {
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+}
+
+.transaction-header {
+  background: #f8fafc;
+  padding: 32px 48px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.transaction-header h3 {
+  color: #1e293b;
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.transaction-content {
+  padding: 48px;
+}
+
+.transaction-title {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 400px;
+}
+
+.transaction-title strong {
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.transaction-title .description {
+  color: #64748b;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.amount {
+  font-weight: 700;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.amount.income {
+  color: #10b981;
+}
+
+.amount.expense {
+  color: #ef4444;
+}
+
+/* Пагинация */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 48px;
+  border-top: 2px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.pagination-btn {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  padding: 16px 32px;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 140px;
+  justify-content: center;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-info {
+  color: #64748b;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 16px 24px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 2px solid #e2e8f0;
+  min-width: 200px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Форма транзакции */
+.transaction-form-container {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 56px;
+  margin-top: 56px;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+}
+
+.transaction-form-container h3 {
+  color: #1e293b;
+  margin-bottom: 48px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 36px;
+  margin-bottom: 48px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group label {
+  color: #475569;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 18px 24px;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  font-size: 1.125rem;
+  transition: all 0.3s ease;
+  background: #ffffff;
+  color: #1e293b;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  padding-top: 48px;
+  border-top: 2px solid #e2e8f0;
+}
+
+.form-actions button {
+  padding: 20px 40px;
+  border-radius: 16px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 160px;
+}
+
+/* Загрузка */
+.overview-loading,
+.transaction-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  color: #64748b;
+  font-weight: 500;
+  font-size: 1.125rem;
+  background: #f8fafc;
+  border-radius: 24px;
+  border: 2px dashed #e2e8f0;
+  line-height: 1.4;
+}
+
+/* Loading */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid #f1f5f9;
+  border-top: 3px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 24px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 60px;
+  background: #f8fafc;
+  border-radius: 24px;
+  border: 2px solid #e2e8f0;
+  margin: 40px 0;
+}
+
+.empty-state h3 {
+  color: #475569;
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.empty-state p {
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Table */
+.transaction-list table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.transaction-list th {
+  background: #f8fafc;
+  padding: 24px 32px;
+  text-align: left;
+  font-weight: 600;
+  color: #475569;
+  border-bottom: 2px solid #e2e8f0;
+  font-size: 1rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.transaction-list td {
+  padding: 24px 32px;
+  border-bottom: 2px solid #e2e8f0;
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+.transaction-list tr:hover {
+  background: #f8fafc;
+}
+
+/* Type badges */
+.type-badge {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: inline-block;
+  line-height: 1.4;
+}
+
+.type-badge.income {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.type-badge.expense {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+/* Отладочная панель */
+.debug-panel {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 40px;
+  margin-top: 56px;
+  font-size: 0.875rem;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.debug-panel h4 {
+  margin-top: 0;
+  margin-bottom: 24px;
+  color: #1e293b;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.debug-panel pre {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  overflow: auto;
+  max-height: 400px;
+  font-size: 0.75rem;
+  border: 2px solid #e2e8f0;
+  font-family: 'SF Mono', Monaco, monospace;
+  line-height: 1.6;
+}
+/* Дополнительные стили для TransactionList
+.transaction-content table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.transaction-content th {
+  background: #f8f9fa;
+  padding: 20px 24px;
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+  border-bottom: 2px solid #dee2e6;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.transaction-content td {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e9ecef;
+  font-size: 1rem;
+  vertical-align: top;
+}
+
+.transaction-content tr:hover {
+  background: #f8f9fa;
+}
+
+.transaction-content tbody tr {
+  transition: all 0.3s ease;
+}
+
+.transaction-content tbody tr:hover {
+  transform: translateX(4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+} */
+
+/* Кнопки */
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-danger {
+  background: linear-gradient(90deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.3);
+}
+
+/* Дебаг стили - ВРЕМЕННЫЕ */
+.debug-visible {
+  border: 5px solid red !important;
+  background: yellow !important;
+  color: black !important;
+  font-size: 24px !important;
+  padding: 20px !important;
+  margin: 20px 0 !important;
+  position: relative;
+  z-index: 9999 !important;
+}
+
+.debug-visible::before {
+  content: '🚨 ДЕБАГ 🚨';
+  position: absolute;
+  top: -15px;
+  left: 20px;
+  background: red;
+  color: white;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+/* Стили для отображения заглушки */
+.placeholder-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 40px;
+  border-radius: 20px;
+  margin: 20px 0;
+  text-align: center;
+  font-weight: bold;
+  font-size: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+/* ЭКСТРЕННОЕ ИСПРАВЛЕНИЕ ЦВЕТОВ */
+.transaction-list * {
+  color: #1e293b !important;
+}
+
+.transaction-list th {
+  color: #1e293b !important;
+  background: #f8fafc !important;
+}
+
+.transaction-list td {
+  color: #1e293b !important;
+  background: #ffffff !important;
+}
+
+.transaction-list tr:hover td {
+  background: #f8fafc !important;
+  color: #1e293b !important;
+}
+
+.transaction-title strong {
+  color: #1e293b !important;
+}
+/* Адаптивность */
+@media (max-width: 1400px) {
+  .finance-container {
+    padding: 48px 32px;
+  }
+  
+  .filter-grid,
+  .overview-stats {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .finance-container {
+    padding: 40px 24px;
+  }
+  
+  .finance-header h1 {
+    font-size: 2.5rem;
+  }
+  
+  .filter-container,
+  .overview-card,
+  .transaction-form-container,
+  .transaction-list {
+    padding: 40px 32px;
+  }
+  
+  .overview-details {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .finance-container {
+    padding: 32px 20px;
+  }
+  
+  .finance-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+  
+  .finance-header h1 {
+    font-size: 2rem;
+    text-align: center;
+  }
+  
+  .filter-container,
+  .overview-card,
+  .transaction-form-container,
+  .transaction-list {
+    padding: 32px 24px;
+  }
+  
+  .filter-grid,
+  .overview-stats,
+  .overview-details {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .form-actions,
+  .filter-actions {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .form-actions button,
+  .filter-actions button {
+    width: 100%;
+  }
+  
+  .transaction-content {
+    padding: 24px;
+    overflow-x: auto;
+  }
+  
+  .detail-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .detail-label {
+    min-width: auto;
+  }
+  
+  .stat-value {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .finance-container {
+    padding: 24px 16px;
+  }
+  
+  .finance-header .btn-primary,
+  .pagination-btn,
+  .form-actions button,
+  .filter-actions button {
+    padding: 16px 24px;
+    font-size: 1rem;
+  }
+  
+  .transaction-list th,
+  .transaction-list td {
+    padding: 16px 20px;
+    font-size: 0.875rem;
+  }
+  
+  .transaction-title {
+    max-width: 250px;
+  }
+  
+  .amount {
+    font-size: 1.125rem;
+  }
+  
+  .pagination {
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+  }
+  
+  .pagination-btn {
+    width: 100%;
+  }
+  
+  .empty-state {
+    padding: 40px 24px;
+  }
+}

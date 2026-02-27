@@ -1,0 +1,434 @@
+/* layout.css - Градиент сразу после шапки */
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+/* Сайдбар - белый только шапка, остальное градиент */
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 70px, #667eea 70px, #764ba2 100%);
+  color: #1e293b;
+  transition: width 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 4px 0 30px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10;
+}
+
+/* Добавляем дополнительный градиентный слой для насыщенности */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: 70px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  opacity: 0.95;
+  z-index: -1;
+}
+
+.sidebar.closed {
+  width: 80px;
+}
+
+/* Верхняя часть сайдбара - чисто белая (только шапка) */
+.sidebar-header {
+  padding: 20px 24px;
+  border-bottom: 2px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  position: relative;
+  z-index: 2;
+  height: 70px;
+  box-sizing: border-box;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 28px;
+  color: #667eea;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 8px rgba(102, 126, 234, 0.3));
+}
+
+.sidebar-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sidebar.closed .sidebar-header h2,
+.sidebar.closed .logo-icon {
+  display: none;
+}
+
+.sidebar-toggle {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  color: #64748b;
+  font-size: 1.125rem;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.sidebar-toggle:hover {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-color: transparent;
+  color: white;
+  transform: rotate(180deg);
+}
+
+/* Меню - полностью на градиенте */
+.sidebar-menu {
+  flex: 1;
+  padding: 16px 0 24px 0;
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
+
+/* Все пункты меню на градиентном фоне */
+.sidebar-menu .menu-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  margin: 6px 12px;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Эффект при наведении */
+.sidebar-menu .menu-item:hover {
+  color: #ffffff;
+  transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Активный пункт меню */
+.sidebar-menu .menu-item.active {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  border-left: 4px solid #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Иконки в меню */
+.sidebar-menu .menu-icon {
+  font-size: 1.2rem;
+  margin-right: 14px;
+  width: 22px;
+  text-align: center;
+  color: #ffffff;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Текст меню */
+.sidebar-menu .menu-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #ffffff;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar.closed .sidebar-menu .menu-text {
+  display: none;
+}
+
+.sidebar.closed .sidebar-menu .menu-item {
+  justify-content: center;
+  padding: 14px 0;
+  margin: 6px 16px;
+}
+
+.sidebar.closed .sidebar-menu .menu-icon {
+  margin-right: 0;
+  font-size: 1.3rem;
+}
+
+/* Футер сайдбара - на градиенте */
+.sidebar-footer {
+  padding: 20px 20px 24px 20px;
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  position: relative;
+  z-index: 2;
+}
+
+/* Информация пользователя на градиенте */
+.sidebar-footer .user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.sidebar-footer .user-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff, #f0f0f0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #667eea;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.sidebar-footer .user-details {
+  margin-left: 14px;
+}
+
+.sidebar-footer .user-namee {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  margin: 0 0 2px 0;
+}
+
+.sidebar-footer .user-email {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 2px 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-footer .user-role {
+  font-size: 0.7rem;
+  color: #ffffff;
+  font-weight: 600;
+  margin: 0;
+  padding: 2px 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  display: inline-block;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-footer .user-role.admin {
+  background: rgba(239, 68, 68, 0.25);
+  color: #ffffff;
+}
+
+.sidebar.closed .sidebar-footer .user-details {
+  display: none;
+}
+
+.sidebar-footer .logout-btn {
+  width: 100%;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  backdrop-filter: blur(5px);
+}
+
+.sidebar-footer .logout-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Основной контент */
+.main-content {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+  background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 50%, #f0fdf4 100%);
+  position: relative;
+}
+
+/* Декоративные элементы */
+.main-content::before {
+  content: '💰';
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  font-size: 120px;
+  opacity: 0.03;
+  color: #667eea;
+  transform: rotate(15deg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Контейнер для контента */
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 240px;
+  }
+  
+  .sidebar.closed {
+    width: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  .layout-container {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 60px, #667eea 60px, #764ba2 100%);
+  }
+  
+  .sidebar::before {
+    top: 60px;
+  }
+  
+  .sidebar-header {
+    height: 60px;
+    padding: 15px 20px;
+  }
+  
+  .sidebar.closed {
+    width: 100%;
+    height: 60px;
+    background: #ffffff;
+  }
+  
+  .sidebar.closed::before {
+    display: none;
+  }
+  
+  .sidebar.closed .sidebar-menu,
+  .sidebar.closed .sidebar-footer {
+    display: none;
+  }
+  
+  .sidebar-toggle {
+    transform: rotate(90deg);
+  }
+  
+  .sidebar.closed .sidebar-toggle {
+    transform: rotate(-90deg);
+  }
+  
+  .sidebar-menu .menu-item {
+    padding: 12px 16px;
+    margin: 4px 10px;
+  }
+  
+  .main-content {
+    padding: 24px;
+  }
+  
+  .main-content::before {
+    font-size: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar-header {
+    height: 55px;
+    padding: 12px 16px;
+  }
+  
+  .sidebar-header h2 {
+    font-size: 1.2rem;
+  }
+  
+  .logo-icon {
+    font-size: 22px;
+  }
+  
+  .sidebar-toggle {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+  }
+  
+  .sidebar-menu .menu-item {
+    padding: 10px 14px;
+    margin: 4px 8px;
+  }
+  
+  .sidebar-footer .user-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+  
+  .sidebar-footer .user-details {
+    margin-left: 10px;
+  }
+  
+  .sidebar-footer .logout-btn {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+  
+  .main-content {
+    padding: 16px;
+  }
+  
+  .main-content::before {
+    font-size: 60px;
+  }
+}
